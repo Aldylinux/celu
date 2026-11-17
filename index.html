@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Forzar modo claro -->
+    <meta name="color-scheme" content="light only">
+    <title>TecnoAldy - Cotiza tu teléfono</title>
+    
+    <!-- INICIO: GOOGLE ANALYTICS (Rastreador Privado) -->
+    <!-- 👇 Reemplaza G-AQUI_VA_TU_ID_DE_GOOGLE por tu código real 👇 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-AQUI_VA_TU_ID_DE_GOOGLE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-AQUI_VA_TU_ID_DE_GOOGLE');
+    </script>
+    <!-- FIN: GOOGLE ANALYTICS -->
+
+    <!-- INICIO DEL CÓDIGO DEL PÍXEL DE META -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    /* TU NÚMERO DE PÍXEL YA ESTÁ CONFIGURADO AQUÍ */
+    fbq('init', '1823540535450713'); 
+    
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1823540535450713&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- FIN DEL CÓDIGO DEL PÍXEL DE META -->
+
+    <style>
+        /* Variables y Reset */
+        :root {
+            color-scheme: light;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff !important;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- SECCIÓN SUPERIOR (HERO) --- */
+        .hero {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 20px 50px;
+            background-image: linear-gradient(rgba(18, 18, 18, 0.6), rgba(18, 18, 18, 0.8)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1080&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 80vh;
+        }
+
+        /* 1. Botón Secreto DERECHO (Agregar al Carrito / Lead) */
+        .secret-access {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 30px; /* Área amplia para el dedo */
+            font-size: 16px;
+            opacity: 0; /* 100% invisible */
+            color: transparent; 
+            text-decoration: none;
+            z-index: 100;
+            cursor: default;
+        }
+        .secret-access:hover { opacity: 0; }
+
+        /* 2. Botón Secreto IZQUIERDO (Contactarnos - Solo para tu campaña de Interacción) */
+        .secret-contact {
+            position: absolute;
+            top: 0;
+            left: 0; /* Posicionado en la esquina izquierda */
+            padding: 30px; /* Área amplia para el dedo */
+            font-size: 16px;
+            opacity: 0; /* 100% invisible */
+            color: transparent; 
+            text-decoration: none;
+            z-index: 100;
+            cursor: default;
+            user-select: none; /* Evita que el cliente lo resalte por error al tocar la pantalla */
+        }
+        .secret-contact:hover { opacity: 0; }
+
+        /* Logo de arriba izquierdo */
+        .top-logo {
+            width: 100%;
+            text-align: left;
+            padding: 10px 0 20px;
+            /* Se le da un poco de margen arriba para que el botón invisible izquierdo no lo tape */
+            margin-top: 15px; 
+            position: relative;
+            z-index: 10;
+        }
+        .marca-titulo {
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .neon-text {
+            color: #b388ff;
+            font-weight: 800;
+        }
+
+        /* Textos Principales */
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            margin-top: 10px;
+            line-height: 1.1;
+        }
+        .hero-title span {
+            color: #00e5ff;
+            display: block;
+        }
+
+        /* Caja de Beneficios (Glassmorphism) */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            width: 90%;
+            max-width: 400px;
+        }
+        .glass-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .glass-item:last-child {
+            margin-bottom: 0;
+        }
+        .glass-icon {
+            color: #00e5ff;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Llamado a la acción */
+        .hero-call {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        /* Botón Naranja con Animación */
+        .cta-button {
+            background-color: #ff7300;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 115, 0, 0.4);
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 115, 0, 0.7); }
+            50% { transform: scale(1.08); box-shadow: 0 0 0 15px rgba(255, 115, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 115, 0, 0); }
+        }
+
+        .cta-small {
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 15px;
+            letter-spacing: 1px;
+            animation: bounce 1s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        /* --- SECCIÓN INFERIOR (BLANCA) --- */
+        .slider {
+            background-color: #ffffff !important;
+            padding: 30px 0;
+            overflow: hidden;
+            width: 100%;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .slide-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 20s linear infinite;
+        }
+        .slide {
+            width: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .slide img {
+            max-width: 120px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        .contact-section {
+            background-color: #ffffff !important;
+            padding: 40px 20px;
+            text-align: center;
+            color: #333333;
+        }
+        .contact-section h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: #111111;
+        }
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid #eeeeee;
+            text-align: left;
+        }
+        .contact-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            color: #ff7300;
+        }
+        .contact-text h4 {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 2px;
+        }
+        .contact-text p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f5f5f5 !important;
+            font-size: 0.9rem;
+            color: #666666;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .cta-button { font-size: 1.4rem; padding: 15px 35px; }
+            .contact-item { flex-direction: column; text-align: center; }
+            .contact-icon { margin-right: 0; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <main class="hero">
+        
+        <!-- ZONA SECRETA DERECHA (Dispara AddToCart) -->
+        <a href="https://wa.me/573027364763" class="secret-access" target="_blank">⚙️</a>
+
+        <!-- ZONA SECRETA IZQUIERDA (Dispara ÚNICAMENTE Contact / Interacción) -->
+        <a href="https://wa.me/573027364763" class="secret-contact" target="_blank">Contactarnos</a>
+
+        <!-- Logo Superior (Solo Texto) -->
+        <div class="top-logo">
+            <h1 class="marca-titulo">TECNO<span class="neon-text">ALDY</span></h1>
+        </div>
+
+        <h2 class="hero-title">¡Estrena ya teléfono <span>desde cómodas cuotas!</span></h2>
+        
+        <div class="glass-box">
+            <div class="glass-item">
+                <span class="glass-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span> 
+                Sin cuota inicial
+            </div>
+            <div class="glass-item">
+                <span class="glass-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </span> 
+                Aprobación en 5 minutos
+            </div>
+            <div class="glass-item">
+                <span class="glass-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
+                        <line x1="7" y1="15" x2="17" y2="15"></line>
+                        <circle cx="12" cy="10" r="2.5"></circle>
+                    </svg>
+                </span> 
+                Solo con tu cédula
+            </div>
+        </div>
+
+        <p class="hero-call">Escríbenos ahora.</p>
+        
+        <a href="https://wa.me/573027364763?text=Quiero%20cotizar%20para%20ver%20si%20aplico%20para%20un%20tel%C3%A9fono%20a%20cr%C3%A9dito.%20%C2%BFQu%C3%A9%20datos%20requiero%3F" class="cta-button" target="_blank">
+            COTIZA AHORA
+        </a>
+        <div class="cta-small">↑ CLICK AQUÍ ↑</div>
+
+    </main>
+
+    <!-- CARRUSEL DE MARCAS -->
+    <section class="slider">
+        <div class="slide-track" id="carrusel-track">
+            <div class="slide"><img src="logo-samsung.png" alt="Samsung"></div>
+            <div class="slide"><img src="logo-apple.png" alt="Apple"></div>
+            <div class="slide"><img src="logo-tecno.png" alt="Tecno"></div>
+            <div class="slide"><img src="logo-infinix.png" alt="Infinix"></div>
+            <div class="slide"><img src="logo-xiaomi.png" alt="Xiaomi"></div>
+            <div class="slide"><img src="logo-motorola.png" alt="Motorola"></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section class="contact-section">
+        <h3>Contáctanos</h3>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-text">
+                    <h4>Nuestra Dirección</h4>
+                    <p>Cra 7 # 7-37 Camellón, Fresno, Tolima</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-text">
+                    <h4>Teléfono</h4>
+                    <p>302 736 4763</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">✉</div>
+                <div class="contact-text">
+                    <h4>Correo Electrónico</h4>
+                    <p>tecnoaldy2022@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 TecnoAldy. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPT INTEGRADO: META PÍXEL, GA4 Y CARRUSEL -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Efecto del Carrusel Infinito
+            const track = document.getElementById('carrusel-track');
+            if (track) {
+                const slides = Array.from(track.children);
+                slides.forEach(slide => {
+                    const clone = slide.cloneNode(true);
+                    track.appendChild(clone);
+                });
+            }
+
+            // 2. Botón Principal "COTIZA AHORA" (Sin evento Contact para proteger el Pixel)
+            const botonCotizar = document.querySelector('.cta-button');
+            if (botonCotizar) {
+                botonCotizar.addEventListener('click', function() {
+                    // Señales de Meta para otros objetivos (Ventas / Clientes Potenciales)
+                    if(typeof fbq === 'function') {
+                        fbq('track', 'Lead', { content_name: 'Lead WhatsApp Principal' });
+                        fbq('track', 'AddToCart', { content_name: 'Venta WhatsApp Principal' });
+                    }
+                    // Señal PRIVADA para Google Analytics
+                    if(typeof gtag === 'function') {
+                        gtag('event', 'clic_cotizar_whatsapp', {
+                            'event_category': 'Interaccion',
+                            'event_label': 'Boton Cotiza Ahora Principal'
+                        });
+                    }
+                });
+            }
+
+            // 3. Botón Secreto DERECHO (Esquina VIP) -> Envía "Agregar al carrito"
+            const botonSecretoDerecho = document.querySelector('.secret-access');
+            if (botonSecretoDerecho) {
+                botonSecretoDerecho.addEventListener('click', function() {
+                    if(typeof fbq === 'function') {
+                        fbq('track', 'AddToCart', { content_name: 'Clic Secreto Derecha - Carrito' });
+                    }
+                });
+            }
+
+            // 4. Botón Secreto IZQUIERDO ("Contactarnos") -> ÚNICO que envía "Contactar" para campaña de Interacción
+            const botonSecretoIzquierdo = document.querySelector('.secret-contact');
+            if (botonSecretoIzquierdo) {
+                botonSecretoIzquierdo.addEventListener('click', function() {
+                    if(typeof fbq === 'function') {
+                        fbq('track', 'Contact', { content_name: 'Clic Secreto Izquierda - Contactar' });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

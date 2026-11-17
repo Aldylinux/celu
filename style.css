@@ -1,0 +1,257 @@
+/* Variables y Reset */
+:root {
+    color-scheme: light;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff !important; /* Forzar blanco */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- SECCIÓN SUPERIOR (HERO) --- */
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 20px 50px;
+    background-image: linear-gradient(rgba(18, 18, 18, 0.6), rgba(18, 18, 18, 0.8)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1080&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 80vh;
+}
+
+/* Acceso secreto (Carrito/Tuerca) - 100% Invisible */
+.secret-access {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 25px; /* Hace que el área para tocar sea más grande y fácil de atinar */
+    font-size: 16px;
+    opacity: 0; /* Esto lo hace literalmente invisible */
+    color: transparent; 
+    text-decoration: none;
+    z-index: 100;
+    cursor: default; /* El cursor no cambia a "manito" para no levantar sospechas en PC */
+}
+
+/* Eliminamos el efecto hover para que no se revele si alguien pasa el dedo o el mouse por ahí */
+.secret-access:hover {
+    opacity: 0; 
+}
+.secret-access:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Logo de arriba izquierdo */
+.top-logo {
+    width: 100%;
+    text-align: left;
+    padding: 10px 0 20px;
+}
+.marca-titulo {
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.neon-text {
+    color: #b388ff; /* Lila/morado claro */
+    font-weight: 800;
+}
+
+/* Textos Principales */
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.1;
+}
+.hero-title span {
+    color: #00e5ff; /* Cyan vibrante */
+    display: block;
+}
+
+/* Caja de Beneficios (Glassmorphism) */
+.glass-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 30px 0;
+    width: 90%;
+    max-width: 400px;
+}
+.glass-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+.glass-item:last-child {
+    margin-bottom: 0;
+}
+.glass-icon {
+    color: #00e5ff;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.glass-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Llamado a la acción */
+.hero-call {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+/* Botón Naranja con Animación */
+.cta-button {
+    background-color: #ff7300;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 115, 0, 0.4);
+    animation: pulse 1.5s infinite;
+    display: inline-block;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 115, 0, 0.7); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 15px rgba(255, 115, 0, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 115, 0, 0); }
+}
+
+/* Texto de clic con Animación */
+.cta-small {
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top: 15px;
+    letter-spacing: 1px;
+    animation: bounce 1s infinite alternate;
+    display: inline-block;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+/* --- SECCIÓN INFERIOR (BLANCA) --- */
+.slider {
+    background-color: #ffffff !important;
+    padding: 30px 0;
+    overflow: hidden;
+    width: 100%;
+    border-bottom: 1px solid #eeeeee;
+}
+.slide-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 20s linear infinite;
+}
+.slide {
+    width: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+.slide img {
+    max-width: 120px;
+    height: auto;
+    object-fit: contain;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } 
+}
+
+/* Sección de Contacto */
+.contact-section {
+    background-color: #ffffff !important;
+    padding: 40px 20px;
+    text-align: center;
+    color: #333333;
+}
+.contact-section h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #111111;
+}
+.contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid #eeeeee;
+    text-align: left;
+}
+.contact-icon {
+    font-size: 1.8rem;
+    margin-right: 15px;
+    color: #ff7300;
+}
+.contact-text h4 {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 2px;
+}
+.contact-text p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #111;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #f5f5f5 !important;
+    font-size: 0.9rem;
+    color: #666666;
+}
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.2rem; }
+    .cta-button { font-size: 1.4rem; padding: 15px 35px; }
+    .contact-item { flex-direction: column; text-align: center; }
+    .contact-icon { margin-right: 0; margin-bottom: 10px; }
+}
