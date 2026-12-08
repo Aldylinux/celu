@@ -59,7 +59,7 @@
         <a href="#proceso">Cómo funciona</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <!-- ESTE BOTÓN AHORA ES INVISIBLE Y SIRVE PARA EL EVENTO 'CONTACT' -->
+      <!-- BOTÓN INVISIBLE PARA EL EVENTO 'CONTACT' (Interacción) -->
       <a class="nav-cta secret-contact" data-message="Hola, vengo de la página de TecnoAldy y quiero información sobre celulares a crédito." href="#">Contactarnos</a>
     </div>
   </header>
@@ -72,7 +72,7 @@
           <h1>¡Es hora de estrenar el celular que <em>quieres!</em></h1>
           <p class="hero-copy">Conoce nuestras opciones de financiación y encuentra un equipo que se ajuste a lo que buscas. En TecnoAldy te orientamos durante el proceso.</p>
           <div class="hero-actions">
-            <!-- SE AGREGÓ LA CLASE 'btn-pulse' PARA LA ANIMACIÓN -->
+            <!-- BOTÓN PRINCIPAL CON ANIMACIÓN -->
             <a class="btn btn-primary btn-pulse wa-link-main" data-message="Hola, quiero cotizar un celular a crédito en TecnoAldy. ¿Me pueden asesorar?" href="#">QUIERO COTIZAR AHORA <span>→</span></a>
             <a class="btn btn-outline" href="#marcas">Ver marcas disponibles</a>
           </div>
@@ -85,7 +85,7 @@
       </div>
     </section>
 
-    <!-- NUEVA SECCIÓN: ALIADOS FINANCIEROS -->
+    <!-- ALIADOS FINANCIEROS (AHORA A TODO COLOR) -->
     <section class="financial-partners" aria-label="Aliados Financieros">
       <div class="container">
         <p class="partners-title">Crédito seguro respaldado por:</p>
@@ -98,14 +98,7 @@
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Ventajas de TecnoAldy">
-      <div class="container trust-grid">
-        <div class="trust-item"><span class="trust-icon">⌖</span><span>Establecimiento físico en Fresno</span></div>
-        <div class="trust-item"><span class="trust-icon">✓</span><span>Asesoría durante tu solicitud</span></div>
-        <div class="trust-item"><span class="trust-icon">♡</span><span>Cotiza sin compromiso</span></div>
-      </div>
-    </section>
-
+    <!-- MARCAS QUE PUEDES COTIZAR (CON TUS IMÁGENES ANTERIORES) -->
     <section class="section" id="marcas">
       <div class="container">
         <div class="section-head">
@@ -114,15 +107,40 @@
           <p>Cuéntanos cuál marca te gusta y te ayudamos a consultar las referencias disponibles y sus opciones de financiación.</p>
         </div>
         <div class="brand-grid">
-          <div class="brand-card">SAMSUNG<span>Tecnología para todos los días</span></div>
-          <div class="brand-card">MOTOROLA<span>Diseño y rendimiento</span></div>
-          <div class="brand-card">TECNO<span>Innovación y estilo</span></div>
-          <div class="brand-card">INFINIX<span>Potencia y entretenimiento</span></div>
-          <div class="brand-card">XIAOMI<span>Opciones para elegir</span></div>
+          <div class="brand-card">
+              <img src="logo-samsung.png" alt="Samsung" class="brand-img">
+              <span>Tecnología para todos los días</span>
+          </div>
+          <div class="brand-card">
+              <img src="logo-motorola.png" alt="Motorola" class="brand-img">
+              <span>Diseño y rendimiento</span>
+          </div>
+          <div class="brand-card">
+              <img src="logo-tecno.png" alt="Tecno" class="brand-img">
+              <span>Innovación y estilo</span>
+          </div>
+          <div class="brand-card">
+              <img src="logo-infinix.png" alt="Infinix" class="brand-img">
+              <span>Potencia y entretenimiento</span>
+          </div>
+          <div class="brand-card">
+              <img src="logo-xiaomi.png" alt="Xiaomi" class="brand-img">
+              <span>Opciones para elegir</span>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- CONFIANZA Y TIENDA FÍSICA (MOVIDO AQUÍ) -->
+    <section class="trust-strip" aria-label="Ventajas de TecnoAldy">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">⌖</span><span>Establecimiento físico en Fresno</span></div>
+        <div class="trust-item"><span class="trust-icon">✓</span><span>Asesoría durante tu solicitud</span></div>
+        <div class="trust-item"><span class="trust-icon">♡</span><span>Cotiza sin compromiso</span></div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO (CON FOTOS REALES DE CELULARES) -->
     <section class="section section-soft" id="opciones">
       <div class="container">
         <div class="section-head">
@@ -131,42 +149,49 @@
           <p>Selecciona una categoría para iniciar una conversación por WhatsApp. Te confirmaremos modelos, disponibilidad y condiciones vigentes.</p>
         </div>
         <div class="catalog-grid">
+          
           <article class="catalog-card">
-            <div class="device-art"><div class="device"></div></div>
+            <div class="device-art"><img src="foto-samsung.png" alt="Celular Samsung" class="catalog-img"></div>
             <h3>Celulares Samsung</h3>
             <p>Consulta las referencias Galaxy disponibles y encuentra la que se adapta a ti.</p>
             <a class="btn btn-blue wa-link-catalog" data-modelo="Samsung" data-message="Hola, quiero cotizar un celular Samsung a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Samsung →</a>
           </article>
+          
           <article class="catalog-card">
-            <div class="device-art"><div class="device device-motorola"></div></div>
+            <div class="device-art"><img src="foto-motorola.png" alt="Celular Motorola" class="catalog-img"></div>
             <h3>Celulares Motorola</h3>
             <p>Conoce las opciones Motorola disponibles en TecnoAldy.</p>
             <a class="btn btn-blue wa-link-catalog" data-modelo="Motorola" data-message="Hola, quiero cotizar un celular Motorola a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Motorola →</a>
           </article>
+          
           <article class="catalog-card">
-            <div class="device-art"><div class="device device-tecno"></div></div>
+            <div class="device-art"><img src="foto-tecno.png" alt="Celular Tecno" class="catalog-img"></div>
             <h3>Celulares Tecno</h3>
             <p>Pregunta por los modelos Tecno y sus características.</p>
             <a class="btn btn-blue wa-link-catalog" data-modelo="Tecno" data-message="Hola, quiero cotizar un celular Tecno a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Tecno →</a>
           </article>
+          
           <article class="catalog-card">
-            <div class="device-art"><div class="device device-infinix"></div></div>
+            <div class="device-art"><img src="foto-infinix.png" alt="Celular Infinix" class="catalog-img"></div>
             <h3>Celulares Infinix</h3>
             <p>Explora las alternativas Infinix que tenemos para ofrecerte.</p>
             <a class="btn btn-blue wa-link-catalog" data-modelo="Infinix" data-message="Hola, quiero cotizar un celular Infinix a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Infinix →</a>
           </article>
+          
           <article class="catalog-card">
-            <div class="device-art"><div class="device device-xiaomi"></div></div>
+            <div class="device-art"><img src="foto-xiaomi.png" alt="Celular Xiaomi" class="catalog-img"></div>
             <h3>Celulares Xiaomi</h3>
             <p>Consulta disponibilidad, especificaciones y financiación.</p>
             <a class="btn btn-blue wa-link-catalog" data-modelo="Xiaomi" data-message="Hola, quiero cotizar un celular Xiaomi a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Xiaomi →</a>
           </article>
+          
           <article class="catalog-card">
-            <div class="device-art"><div class="device device-other"></div></div>
+            <div class="device-art"><img src="foto-generico.png" alt="Otro Modelo" class="catalog-img"></div>
             <h3>¿Buscas otra referencia?</h3>
             <p>Escríbenos el modelo que tienes en mente y te ayudamos a consultarlo.</p>
             <a class="btn btn-blue wa-link-catalog" data-modelo="Otra Referencia" data-message="Hola, estoy buscando un celular y quisiera saber si lo manejan y cómo puedo financiarlo." href="#">Consultar modelo →</a>
           </article>
+
         </div>
         <p class="disclaimer">Las marcas, referencias y existencias pueden variar. Consulta disponibilidad antes de desplazarte al establecimiento.</p>
       </div>

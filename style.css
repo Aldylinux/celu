@@ -1,6 +1,5 @@
 /* =========================================================
    TECNOALDY - LANDING PAGE PREMIUM (OPTIMIZADA PARA MÓVIL)
-   Hoja de estilos externa: style.css
    ========================================================= */
 
 :root {
@@ -56,7 +55,6 @@ header {
 /* =========================================================
    ZONAS SECRETAS DE TRACKING (MÓVIL Y PC)
    ========================================================= */
-/* ZONA IZQUIERDA: Dispara "Contact" (Campaña Interacción) */
 .secret-contact {
   position: absolute !important;
   top: 0 !important;
@@ -68,8 +66,6 @@ header {
   overflow: hidden;
   cursor: default;
 }
-
-/* ZONA DERECHA: Dispara "AddToCart" (Carrito) */
 .secret-access {
   position: absolute !important;
   top: 0 !important;
@@ -127,14 +123,14 @@ h1 em { font-style: normal; color: var(--cyan); }
 }
 .hero-float b { display: block; font-size: 15px; }
 
-/* Aliados Financieros */
+/* Aliados Financieros (A TODO COLOR Y SIN EFECTO GRIS) */
 .financial-partners { background: var(--soft); padding: 20px 0; border-bottom: 1px solid var(--line); }
 .partners-title { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; }
 .partners-logos { display: flex; justify-content: center; gap: 35px; flex-wrap: wrap; align-items: center; }
-.partners-logos img { height: 35px; object-fit: contain; max-width: 120px; filter: grayscale(100%) opacity(70%); transition: 0.3s; }
-.partners-logos img:hover { filter: grayscale(0%) opacity(100%); transform: scale(1.05); }
+.partners-logos img { height: 35px; object-fit: contain; max-width: 120px; transition: 0.3s; }
+.partners-logos img:hover { transform: scale(1.05); }
 
-/* Confianza */
+/* Confianza (Establecimiento físico) */
 .trust-strip { background: #fff; border-bottom: 1px solid var(--line); }
 .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); padding: 22px 0; gap: 18px; }
 .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; color: #26364d; font-size: 13px; font-weight: 700; }
@@ -148,22 +144,27 @@ h1 em { font-style: normal; color: var(--cyan); }
 h2 { font: 800 clamp(28px, 3.4vw, 40px)/1.15 Manrope, sans-serif; letter-spacing: -1.1px; margin: 10px 0 12px; }
 .section-head p { color: var(--muted); font-size: 15px; }
 
-/* Catálogos y Marcas */
+/* Marcas (CON LOGOS) */
 .brand-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
-.brand-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 21px 12px; text-align: center; box-shadow: 0 6px 20px rgba(10,35,70,.035); font: 800 17px Manrope, sans-serif; }
-.brand-card span { display: block; color: #8491a3; font: 600 10px "DM Sans", sans-serif; margin-top: 5px; letter-spacing: .7px; text-transform: uppercase; }
+.brand-card { 
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; 
+  padding: 21px 12px; text-align: center; box-shadow: 0 6px 20px rgba(10,35,70,.035); 
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.brand-img { max-width: 100px; height: 35px; object-fit: contain; margin-bottom: 8px; }
+.brand-card span { display: block; color: #8491a3; font: 600 10px "DM Sans", sans-serif; letter-spacing: .7px; text-transform: uppercase; }
 
+/* Catálogo (CON FOTOS REALES) */
 .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .catalog-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 8px 28px rgba(12,34,65,.05); display: flex; flex-direction: column; min-height: 245px; }
-.device-art { height: 110px; border-radius: 15px; background: radial-gradient(circle at 50% 25%, #d8f4ff, #edf4ff 48%, #e8edf6); display: grid; place-items: center; margin-bottom: 18px; overflow: hidden; position: relative; }
-.device { width: 48px; height: 86px; border: 4px solid #17263b; border-radius: 10px; background: linear-gradient(145deg, #1a9df0, #7139d6 60%, #f16c9b); box-shadow: 9px 5px 0 -2px #66758b; position: relative; }
-.device::before { content: ""; position: absolute; width: 5px; height: 5px; background: #17263b; border-radius: 50%; top: 3px; left: 50%; transform: translateX(-50%); }
-.device-motorola { background: linear-gradient(145deg, #13c6b4, #2873e8 60%, #192c54); }
-.device-tecno { background: linear-gradient(145deg, #ff9d42, #ed477e 60%, #472a8d); }
-.device-infinix { background: linear-gradient(145deg, #15c8ec, #3654d8 60%, #1b234c); }
-.device-xiaomi { background: linear-gradient(145deg, #ffbf4a, #ee6c38 60%, #7737a7); }
-.device-other { background: linear-gradient(145deg, #8ad9ff, #5c78e9 60%, #172e5b); }
-.catalog-card h3 { font: 800 19px Manrope, sans-serif; }
+.device-art { 
+  height: 140px; border-radius: 15px; 
+  background: radial-gradient(circle at 50% 25%, #d8f4ff, #edf4ff 48%, #e8edf6); 
+  display: grid; place-items: center; margin-bottom: 18px; overflow: hidden; 
+}
+.catalog-img { max-width: 90%; max-height: 90%; object-fit: contain; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15)); }
+
+.catalog-card h3 { font: 800 19px Manrope, sans-serif; margin-top: 5px; }
 .catalog-card p { font-size: 13px; color: var(--muted); margin: 5px 0 17px; }
 .catalog-card .btn { margin-top: auto; width: 100%; padding: 13px 16px; font-size: 13px; }
 .disclaimer { font-size: 11px; color: #758398; text-align: center; margin-top: 20px; }
@@ -238,7 +239,9 @@ footer { background: #061121; color: #aebbd0; padding: 28px 0 90px; font-size: 1
   .trust-item { justify-content: flex-start; }
   .section { padding: 60px 0; }
   .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .brand-card { padding: 17px 8px; font-size: 15px; }
+  .brand-card { padding: 17px 8px; }
+  .brand-img { max-width: 80px; height: 30px; }
+  .brand-card span { font-size: 9px; line-height: 1.2; }
   .catalog-grid { grid-template-columns: 1fr; }
   .catalog-card { min-height: 220px; }
   .steps { grid-template-columns: 1fr; }
