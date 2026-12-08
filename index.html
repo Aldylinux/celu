@@ -37,18 +37,62 @@
   </script>
   <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1823540535450713&ev=PageView&noscript=1" alt=""></noscript>
+
+  <style>
+    /* Estilos adicionales para la imagen de fondo difuminada y aliados */
+    .hero {
+      position: relative;
+      /* Ajusta la URL de la imagen si es necesario */
+      background: linear-gradient(rgba(7, 19, 38, 0.85), rgba(7, 19, 38, 0.85)), url('assets/hero-celulares-tecnoaldy.png') no-repeat center center/cover;
+    }
+    
+    .hero-partners {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+
+    .hero-partners-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: #8deaff; /* Cyan claro para destacar en fondo oscuro */
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+        text-align: left;
+    }
+    
+    .hero-partners-logos {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    
+    .hero-partners-logos img {
+        height: 28px; /* Un poco más pequeños para que encajen bien en la portada */
+        object-fit: contain;
+        max-width: 90px;
+        /* Fondo blanco con bordes redondeados para que los logos (que suelen ser oscuros) se vean bien en el fondo oscuro */
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 4px 8px;
+        border-radius: 6px;
+    }
+
+    @media (max-width: 560px) {
+        .hero-partners-logos {
+            justify-content: center;
+        }
+        .hero-partners-title {
+            text-align: center;
+        }
+    }
+  </style>
 </head>
 <body>
   
   <!-- ZONA SECRETA IZQUIERDA (Tuerca para AddToCart) -->
   <a href="https://wa.me/573027364763" class="secret-access" target="_blank">⚙️</a>
-
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <span><strong>TECNOALDY</strong> · Fresno, Tolima</span>
-      <span>Atención y cotizaciones por WhatsApp</span>
-    </div>
-  </div>
 
   <header>
     <div class="container nav">
@@ -71,6 +115,18 @@
           <div class="eyebrow">Tu próximo celular está más cerca</div>
           <h1>¡Es hora de estrenar el celular que <em>quieres!</em></h1>
           <p class="hero-copy">Conoce nuestras opciones de financiación y encuentra un equipo que se ajuste a lo que buscas. En TecnoAldy te orientamos durante el proceso.</p>
+          
+          <!-- ALIADOS FINANCIEROS (MOVIDOS A LA PORTADA) -->
+          <div class="hero-partners">
+              <p class="hero-partners-title">Crédito seguro respaldado por:</p>
+              <div class="hero-partners-logos">
+                  <img src="logo-payjoy.png" alt="PayJoy">
+                  <img src="logo-alocredit.png" alt="Aló Credit">
+                  <img src="logo-celutecno.png" alt="Celutecno">
+                  <img src="logo-esmiopcion.png" alt="Esmiopción">
+              </div>
+          </div>
+
           <div class="hero-actions">
             <!-- BOTÓN PRINCIPAL CON ANIMACIÓN -->
             <a class="btn btn-primary btn-pulse wa-link-main" data-message="Hola, quiero cotizar un celular a crédito en TecnoAldy. ¿Me pueden asesorar?" href="#">QUIERO COTIZAR AHORA <span>→</span></a>
@@ -78,27 +134,11 @@
           </div>
           <p class="hero-note">Cotización sin compromiso · Sujeto a disponibilidad y evaluación de la plataforma de financiación.</p>
         </div>
-        <div class="hero-art">
-          <img src="assets/hero-celulares-tecnoaldy.png" alt="Varios teléfonos inteligentes en una presentación tecnológica premium">
-          <div class="hero-float"><b>Samsung · Motorola · Tecno</b>y más marcas disponibles</div>
-        </div>
+        <!-- LA IMAGEN DEL HERO FUE REMOVIDA DE AQUÍ Y PUESTA COMO FONDO DIFUMINADO EN LA SECCIÓN HERO -->
       </div>
     </section>
 
-    <!-- ALIADOS FINANCIEROS (AHORA A TODO COLOR) -->
-    <section class="financial-partners" aria-label="Aliados Financieros">
-      <div class="container">
-        <p class="partners-title">Crédito seguro respaldado por:</p>
-        <div class="partners-logos">
-            <img src="logo-payjoy.png" alt="PayJoy">
-            <img src="logo-alocredit.png" alt="Aló Credit">
-            <img src="logo-celutecno.png" alt="Celutecno">
-            <img src="logo-esmiopcion.png" alt="Esmiopción">
-        </div>
-      </div>
-    </section>
-
-    <!-- MARCAS QUE PUEDES COTIZAR (CON TUS IMÁGENES ANTERIORES) -->
+    <!-- MARCAS QUE PUEDES COTIZAR -->
     <section class="section" id="marcas">
       <div class="container">
         <div class="section-head">
@@ -131,7 +171,7 @@
       </div>
     </section>
 
-    <!-- CONFIANZA Y TIENDA FÍSICA (MOVIDO AQUÍ) -->
+    <!-- CONFIANZA Y TIENDA FÍSICA -->
     <section class="trust-strip" aria-label="Ventajas de TecnoAldy">
       <div class="container trust-grid">
         <div class="trust-item"><span class="trust-icon">⌖</span><span>Establecimiento físico en Fresno</span></div>
