@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Forzar modo claro -->
-    <meta name="color-scheme" content="light only">
-    <title>TecnoAldy - Cotiza tu teléfono</title>
-    
-    <!-- INICIO: GOOGLE ANALYTICS (Rastreador Privado) -->
-    <!-- 👇 Reemplaza G-AQUI_VA_TU_ID_DE_GOOGLE por tu código real 👇 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-AQUI_VA_TU_ID_DE_GOOGLE"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#071326">
+  <meta name="description" content="Estrena tu próximo celular con opciones de financiación en TecnoAldy. Cotiza por WhatsApp. Estamos en Fresno, Tolima.">
+  <title>TecnoAldy | Tu próximo celular está más cerca</title>
 
-      gtag('config', 'G-AQUI_VA_TU_ID_DE_GOOGLE');
-    </script>
-    <!-- FIN: GOOGLE ANALYTICS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 
-    <!-- INICIO DEL CÓDIGO DEL PÍXEL DE META -->
-    <script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-AQUI_VA_TU_ID_DE_GOOGLE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-AQUI_VA_TU_ID_DE_GOOGLE');
+  </script>
+
+  <!-- Meta Pixel -->
+  <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -29,437 +32,226 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    
-    /* TU NÚMERO DE PÍXEL YA ESTÁ CONFIGURADO AQUÍ */
-    fbq('init', '1823540535450713'); 
-    
+    fbq('init', '1823540535450713');
     fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1823540535450713&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- FIN DEL CÓDIGO DEL PÍXEL DE META -->
-
-    <style>
-        /* Variables y Reset */
-        :root {
-            color-scheme: light;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #ffffff !important;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* --- SECCIÓN SUPERIOR (HERO) --- */
-        .hero {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px 20px 50px;
-            background-image: linear-gradient(rgba(18, 18, 18, 0.6), rgba(18, 18, 18, 0.8)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1080&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            min-height: 80vh;
-        }
-
-        /* 1. Botón Secreto DERECHO (Agregar al Carrito / Lead) */
-        .secret-access {
-            position: absolute;
-            top: 0;
-            right: 0;
-            padding: 30px; /* Área amplia para el dedo */
-            font-size: 16px;
-            opacity: 0; /* 100% invisible */
-            color: transparent; 
-            text-decoration: none;
-            z-index: 100;
-            cursor: default;
-        }
-        .secret-access:hover { opacity: 0; }
-
-        /* 2. Botón Secreto IZQUIERDO (Contactarnos - Solo para tu campaña de Interacción) */
-        .secret-contact {
-            position: absolute;
-            top: 0;
-            left: 0; /* Posicionado en la esquina izquierda */
-            padding: 30px; /* Área amplia para el dedo */
-            font-size: 16px;
-            opacity: 0; /* 100% invisible */
-            color: transparent; 
-            text-decoration: none;
-            z-index: 100;
-            cursor: default;
-            user-select: none; /* Evita que el cliente lo resalte por error al tocar la pantalla */
-        }
-        .secret-contact:hover { opacity: 0; }
-
-        /* Logo de arriba izquierdo */
-        .top-logo {
-            width: 100%;
-            text-align: left;
-            padding: 10px 0 20px;
-            /* Se le da un poco de margen arriba para que el botón invisible izquierdo no lo tape */
-            margin-top: 15px; 
-            position: relative;
-            z-index: 10;
-        }
-        .marca-titulo {
-            font-size: 1.5rem;
-            color: #ffffff;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-        .neon-text {
-            color: #b388ff;
-            font-weight: 800;
-        }
-
-        /* Textos Principales */
-        .hero-title {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: #ffffff;
-            text-align: center;
-            margin-top: 10px;
-            line-height: 1.1;
-        }
-        .hero-title span {
-            color: #00e5ff;
-            display: block;
-        }
-
-        /* Caja de Beneficios (Glassmorphism) */
-        .glass-box {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 15px;
-            padding: 25px;
-            margin: 30px 0;
-            width: 90%;
-            max-width: 400px;
-        }
-        .glass-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-            color: #ffffff;
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-        .glass-item:last-child {
-            margin-bottom: 0;
-        }
-        .glass-icon {
-            color: #00e5ff;
-            margin-right: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .glass-icon svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        /* Llamado a la acción */
-        .hero-call {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 15px;
-        }
-
-        /* Botón Naranja con Animación */
-        .cta-button {
-            background-color: #ff7300;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 15px 40px;
-            border-radius: 30px;
-            font-size: 1.6rem;
-            font-weight: 800;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(255, 115, 0, 0.4);
-            animation: pulse 1.5s infinite;
-            display: inline-block;
-            position: relative;
-            z-index: 10;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 115, 0, 0.7); }
-            50% { transform: scale(1.08); box-shadow: 0 0 0 15px rgba(255, 115, 0, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 115, 0, 0); }
-        }
-
-        .cta-small {
-            color: #ffffff;
-            font-size: 0.9rem;
-            font-weight: bold;
-            margin-top: 15px;
-            letter-spacing: 1px;
-            animation: bounce 1s infinite alternate;
-            display: inline-block;
-        }
-
-        @keyframes bounce {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-8px); }
-        }
-
-        /* --- SECCIÓN INFERIOR (BLANCA) --- */
-        .slider {
-            background-color: #ffffff !important;
-            padding: 30px 0;
-            overflow: hidden;
-            width: 100%;
-            border-bottom: 1px solid #eeeeee;
-        }
-        .slide-track {
-            display: flex;
-            width: max-content;
-            animation: scroll 20s linear infinite;
-        }
-        .slide {
-            width: 180px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 0 20px;
-        }
-        .slide img {
-            max-width: 120px;
-            height: auto;
-            object-fit: contain;
-        }
-
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); } 
-        }
-
-        .contact-section {
-            background-color: #ffffff !important;
-            padding: 40px 20px;
-            text-align: center;
-            color: #333333;
-        }
-        .contact-section h3 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 25px;
-            color: #111111;
-        }
-        .contact-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        .contact-item {
-            display: flex;
-            align-items: center;
-            background: #f9f9f9;
-            padding: 15px 20px;
-            border-radius: 10px;
-            border: 1px solid #eeeeee;
-            text-align: left;
-        }
-        .contact-icon {
-            font-size: 1.8rem;
-            margin-right: 15px;
-            color: #ff7300;
-        }
-        .contact-text h4 {
-            font-size: 0.9rem;
-            color: #777;
-            margin-bottom: 2px;
-        }
-        .contact-text p {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #111;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #f5f5f5 !important;
-            font-size: 0.9rem;
-            color: #666666;
-        }
-
-        @media (max-width: 768px) {
-            .hero-title { font-size: 2.2rem; }
-            .cta-button { font-size: 1.4rem; padding: 15px 35px; }
-            .contact-item { flex-direction: column; text-align: center; }
-            .contact-icon { margin-right: 0; margin-bottom: 10px; }
-        }
-    </style>
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1823540535450713&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
+  
+  <!-- ZONA SECRETA IZQUIERDA (Tuerca para AddToCart) -->
+  <a href="https://wa.me/573027364763" class="secret-access" target="_blank">⚙️</a>
 
-    <!-- HERO SECTION -->
-    <main class="hero">
-        
-        <!-- ZONA SECRETA DERECHA (Dispara AddToCart) -->
-        <a href="https://wa.me/573027364763" class="secret-access" target="_blank">⚙️</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>TECNOALDY</strong> · Fresno, Tolima</span>
+      <span>Atención y cotizaciones por WhatsApp</span>
+    </div>
+  </div>
 
-        <!-- ZONA SECRETA IZQUIERDA (Dispara ÚNICAMENTE Contact / Interacción) -->
-        <a href="https://wa.me/573027364763" class="secret-contact" target="_blank">Contactarnos</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="TecnoAldy inicio">TECNO<span>ALDY</span></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#marcas">Marcas</a>
+        <a href="#opciones">Celulares</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <!-- ESTE BOTÓN AHORA ES INVISIBLE Y SIRVE PARA EL EVENTO 'CONTACT' -->
+      <a class="nav-cta secret-contact" data-message="Hola, vengo de la página de TecnoAldy y quiero información sobre celulares a crédito." href="#">Contactarnos</a>
+    </div>
+  </header>
 
-        <!-- Logo Superior (Solo Texto) -->
-        <div class="top-logo">
-            <h1 class="marca-titulo">TECNO<span class="neon-text">ALDY</span></h1>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Tu próximo celular está más cerca</div>
+          <h1>¡Es hora de estrenar el celular que <em>quieres!</em></h1>
+          <p class="hero-copy">Conoce nuestras opciones de financiación y encuentra un equipo que se ajuste a lo que buscas. En TecnoAldy te orientamos durante el proceso.</p>
+          <div class="hero-actions">
+            <!-- SE AGREGÓ LA CLASE 'btn-pulse' PARA LA ANIMACIÓN -->
+            <a class="btn btn-primary btn-pulse wa-link-main" data-message="Hola, quiero cotizar un celular a crédito en TecnoAldy. ¿Me pueden asesorar?" href="#">QUIERO COTIZAR AHORA <span>→</span></a>
+            <a class="btn btn-outline" href="#marcas">Ver marcas disponibles</a>
+          </div>
+          <p class="hero-note">Cotización sin compromiso · Sujeto a disponibilidad y evaluación de la plataforma de financiación.</p>
         </div>
-
-        <h2 class="hero-title">¡Estrena ya teléfono <span>desde cómodas cuotas!</span></h2>
-        
-        <div class="glass-box">
-            <div class="glass-item">
-                <span class="glass-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </span> 
-                Sin cuota inicial
-            </div>
-            <div class="glass-item">
-                <span class="glass-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                </span> 
-                Aprobación en 5 minutos
-            </div>
-            <div class="glass-item">
-                <span class="glass-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
-                        <line x1="7" y1="15" x2="17" y2="15"></line>
-                        <circle cx="12" cy="10" r="2.5"></circle>
-                    </svg>
-                </span> 
-                Solo con tu cédula
-            </div>
+        <div class="hero-art">
+          <img src="assets/hero-celulares-tecnoaldy.png" alt="Varios teléfonos inteligentes en una presentación tecnológica premium">
+          <div class="hero-float"><b>Samsung · Motorola · Tecno</b>y más marcas disponibles</div>
         </div>
-
-        <p class="hero-call">Escríbenos ahora.</p>
-        
-        <a href="https://wa.me/573027364763?text=Quiero%20cotizar%20para%20ver%20si%20aplico%20para%20un%20tel%C3%A9fono%20a%20cr%C3%A9dito.%20%C2%BFQu%C3%A9%20datos%20requiero%3F" class="cta-button" target="_blank">
-            COTIZA AHORA
-        </a>
-        <div class="cta-small">↑ CLICK AQUÍ ↑</div>
-
-    </main>
-
-    <!-- CARRUSEL DE MARCAS -->
-    <section class="slider">
-        <div class="slide-track" id="carrusel-track">
-            <div class="slide"><img src="logo-samsung.png" alt="Samsung"></div>
-            <div class="slide"><img src="logo-apple.png" alt="Apple"></div>
-            <div class="slide"><img src="logo-tecno.png" alt="Tecno"></div>
-            <div class="slide"><img src="logo-infinix.png" alt="Infinix"></div>
-            <div class="slide"><img src="logo-xiaomi.png" alt="Xiaomi"></div>
-            <div class="slide"><img src="logo-motorola.png" alt="Motorola"></div>
-        </div>
+      </div>
     </section>
 
-    <!-- SECCIÓN DE CONTACTO -->
-    <section class="contact-section">
-        <h3>Contáctanos</h3>
-        <div class="contact-grid">
-            <div class="contact-item">
-                <div class="contact-icon">📍</div>
-                <div class="contact-text">
-                    <h4>Nuestra Dirección</h4>
-                    <p>Cra 7 # 7-37 Camellón, Fresno, Tolima</p>
-                </div>
-            </div>
-            <div class="contact-item">
-                <div class="contact-icon">📞</div>
-                <div class="contact-text">
-                    <h4>Teléfono</h4>
-                    <p>302 736 4763</p>
-                </div>
-            </div>
-            <div class="contact-item">
-                <div class="contact-icon">✉</div>
-                <div class="contact-text">
-                    <h4>Correo Electrónico</h4>
-                    <p>tecnoaldy2022@gmail.com</p>
-                </div>
-            </div>
+    <!-- NUEVA SECCIÓN: ALIADOS FINANCIEROS -->
+    <section class="financial-partners" aria-label="Aliados Financieros">
+      <div class="container">
+        <p class="partners-title">Crédito seguro respaldado por:</p>
+        <div class="partners-logos">
+            <img src="logo-payjoy.png" alt="PayJoy">
+            <img src="logo-alocredit.png" alt="Aló Credit">
+            <img src="logo-celutecno.png" alt="Celutecno">
+            <img src="logo-esmiopcion.png" alt="Esmiopción">
         </div>
+      </div>
     </section>
 
-    <footer class="footer">
-        <p>&copy; 2026 TecnoAldy. Todos los derechos reservados.</p>
-    </footer>
+    <section class="trust-strip" aria-label="Ventajas de TecnoAldy">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">⌖</span><span>Establecimiento físico en Fresno</span></div>
+        <div class="trust-item"><span class="trust-icon">✓</span><span>Asesoría durante tu solicitud</span></div>
+        <div class="trust-item"><span class="trust-icon">♡</span><span>Cotiza sin compromiso</span></div>
+      </div>
+    </section>
 
-    <!-- SCRIPT INTEGRADO: META PÍXEL, GA4 Y CARRUSEL -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // 1. Efecto del Carrusel Infinito
-            const track = document.getElementById('carrusel-track');
-            if (track) {
-                const slides = Array.from(track.children);
-                slides.forEach(slide => {
-                    const clone = slide.cloneNode(true);
-                    track.appendChild(clone);
-                });
-            }
+    <section class="section" id="marcas">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Encuentra tu favorito</div>
+          <h2>Marcas que puedes cotizar</h2>
+          <p>Cuéntanos cuál marca te gusta y te ayudamos a consultar las referencias disponibles y sus opciones de financiación.</p>
+        </div>
+        <div class="brand-grid">
+          <div class="brand-card">SAMSUNG<span>Tecnología para todos los días</span></div>
+          <div class="brand-card">MOTOROLA<span>Diseño y rendimiento</span></div>
+          <div class="brand-card">TECNO<span>Innovación y estilo</span></div>
+          <div class="brand-card">INFINIX<span>Potencia y entretenimiento</span></div>
+          <div class="brand-card">XIAOMI<span>Opciones para elegir</span></div>
+        </div>
+      </div>
+    </section>
 
-            // 2. Botón Principal "COTIZA AHORA" (Sin evento Contact para proteger el Pixel)
-            const botonCotizar = document.querySelector('.cta-button');
-            if (botonCotizar) {
-                botonCotizar.addEventListener('click', function() {
-                    // Señales de Meta para otros objetivos (Ventas / Clientes Potenciales)
-                    if(typeof fbq === 'function') {
-                        fbq('track', 'Lead', { content_name: 'Lead WhatsApp Principal' });
-                        fbq('track', 'AddToCart', { content_name: 'Venta WhatsApp Principal' });
-                    }
-                    // Señal PRIVADA para Google Analytics
-                    if(typeof gtag === 'function') {
-                        gtag('event', 'clic_cotizar_whatsapp', {
-                            'event_category': 'Interaccion',
-                            'event_label': 'Boton Cotiza Ahora Principal'
-                        });
-                    }
-                });
-            }
+    <section class="section section-soft" id="opciones">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Elige cómo quieres estrenar</div>
+          <h2>¿Qué celular estás buscando?</h2>
+          <p>Selecciona una categoría para iniciar una conversación por WhatsApp. Te confirmaremos modelos, disponibilidad y condiciones vigentes.</p>
+        </div>
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <div class="device-art"><div class="device"></div></div>
+            <h3>Celulares Samsung</h3>
+            <p>Consulta las referencias Galaxy disponibles y encuentra la que se adapta a ti.</p>
+            <a class="btn btn-blue wa-link-catalog" data-modelo="Samsung" data-message="Hola, quiero cotizar un celular Samsung a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Samsung →</a>
+          </article>
+          <article class="catalog-card">
+            <div class="device-art"><div class="device device-motorola"></div></div>
+            <h3>Celulares Motorola</h3>
+            <p>Conoce las opciones Motorola disponibles en TecnoAldy.</p>
+            <a class="btn btn-blue wa-link-catalog" data-modelo="Motorola" data-message="Hola, quiero cotizar un celular Motorola a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Motorola →</a>
+          </article>
+          <article class="catalog-card">
+            <div class="device-art"><div class="device device-tecno"></div></div>
+            <h3>Celulares Tecno</h3>
+            <p>Pregunta por los modelos Tecno y sus características.</p>
+            <a class="btn btn-blue wa-link-catalog" data-modelo="Tecno" data-message="Hola, quiero cotizar un celular Tecno a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Tecno →</a>
+          </article>
+          <article class="catalog-card">
+            <div class="device-art"><div class="device device-infinix"></div></div>
+            <h3>Celulares Infinix</h3>
+            <p>Explora las alternativas Infinix que tenemos para ofrecerte.</p>
+            <a class="btn btn-blue wa-link-catalog" data-modelo="Infinix" data-message="Hola, quiero cotizar un celular Infinix a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Infinix →</a>
+          </article>
+          <article class="catalog-card">
+            <div class="device-art"><div class="device device-xiaomi"></div></div>
+            <h3>Celulares Xiaomi</h3>
+            <p>Consulta disponibilidad, especificaciones y financiación.</p>
+            <a class="btn btn-blue wa-link-catalog" data-modelo="Xiaomi" data-message="Hola, quiero cotizar un celular Xiaomi a crédito. ¿Qué referencias tienen disponibles?" href="#">Cotizar Xiaomi →</a>
+          </article>
+          <article class="catalog-card">
+            <div class="device-art"><div class="device device-other"></div></div>
+            <h3>¿Buscas otra referencia?</h3>
+            <p>Escríbenos el modelo que tienes en mente y te ayudamos a consultarlo.</p>
+            <a class="btn btn-blue wa-link-catalog" data-modelo="Otra Referencia" data-message="Hola, estoy buscando un celular y quisiera saber si lo manejan y cómo puedo financiarlo." href="#">Consultar modelo →</a>
+          </article>
+        </div>
+        <p class="disclaimer">Las marcas, referencias y existencias pueden variar. Consulta disponibilidad antes de desplazarte al establecimiento.</p>
+      </div>
+    </section>
 
-            // 3. Botón Secreto DERECHO (Esquina VIP) -> Envía "Agregar al carrito"
-            const botonSecretoDerecho = document.querySelector('.secret-access');
-            if (botonSecretoDerecho) {
-                botonSecretoDerecho.addEventListener('click', function() {
-                    if(typeof fbq === 'function') {
-                        fbq('track', 'AddToCart', { content_name: 'Clic Secreto Derecha - Carrito' });
-                    }
-                });
-            }
+    <section class="section" id="proceso">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Así de sencillo</div>
+          <h2>Te acompañamos paso a paso</h2>
+          <p>Queremos que tengas claridad desde la primera consulta hasta conocer el resultado de tu solicitud.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><h3>Elige tu celular</h3><p>Cuéntanos qué marca o referencia te interesa y verificamos si está disponible.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Consulta tus opciones</h3><p>Te explicamos las alternativas de financiación, requisitos y condiciones aplicables.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Conoce el resultado</h3><p>La plataforma correspondiente evalúa tu solicitud. Nuestro equipo te orienta durante el proceso.</p></article>
+        </div>
+      </div>
+    </section>
 
-            // 4. Botón Secreto IZQUIERDO ("Contactarnos") -> ÚNICO que envía "Contactar" para campaña de Interacción
-            const botonSecretoIzquierdo = document.querySelector('.secret-contact');
-            if (botonSecretoIzquierdo) {
-                botonSecretoIzquierdo.addEventListener('click', function() {
-                    if(typeof fbq === 'function') {
-                        fbq('track', 'Contact', { content_name: 'Clic Secreto Izquierda - Contactar' });
-                    }
-                });
-            }
-        });
-    </script>
+    <section class="section section-soft">
+      <div class="container">
+        <div class="feature-band">
+          <div>
+            <div class="kicker">Compra con acompañamiento</div>
+            <h2>Tu próximo celular, con asesoría cercana.</h2>
+            <p>En TecnoAldy puedes resolver tus dudas, conocer las opciones disponibles y recibir orientación para solicitar financiación. Visítanos en Fresno o comienza por WhatsApp.</p>
+          </div>
+          <div class="feature-points">
+            <div class="feature-point"><b>01</b>Atención personalizada</div>
+            <div class="feature-point"><b>02</b>Varias marcas para elegir</div>
+            <div class="feature-point"><b>03</b>Información clara del proceso</div>
+            <div class="feature-point"><b>04</b>Cotización sin compromiso</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Resolvemos tus dudas</div>
+          <h2>Preguntas frecuentes</h2>
+          <p>Conoce algunos detalles antes de iniciar tu cotización.</p>
+        </div>
+        <div class="faq">
+          <details><summary>¿Puedo solicitar un celular a crédito?</summary><p>Sí. Puedes consultar las alternativas de financiación disponibles en TecnoAldy. La aprobación y las condiciones dependen de la evaluación de la plataforma correspondiente.</p></details>
+          <details><summary>¿Necesito pagar cuota inicial?</summary><p>Contamos con opciones que pueden permitir financiar sin cuota inicial, según la plataforma (PayJoy, Celutecno, etc.), el equipo y el resultado de la evaluación. Escríbenos para revisar tu caso.</p></details>
+          <details><summary>¿Qué documentos necesito?</summary><p>Los requisitos pueden variar según la alternativa de financiación. Un asesor te indicará qué documentos se requieren para tu solicitud.</p></details>
+          <details><summary>¿Si estoy reportado puedo consultar?</summary><p>Puedes comunicarte con nosotros para conocer las alternativas disponibles. Cada plataforma tiene sus propios criterios y no es posible garantizar una aprobación.</p></details>
+          <details><summary>¿Dónde está ubicado TecnoAldy?</summary><p>Estamos en la Cra. 7 # 7-37 Camellón, Fresno, Tolima. También puedes iniciar tu consulta por WhatsApp.</p></details>
+          <details><summary>¿Cotizar tiene algún compromiso de compra?</summary><p>No. Puedes solicitar información y conocer las condiciones antes de decidir si deseas continuar.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <div class="kicker">Estamos para ayudarte</div>
+            <h3>Hablemos de tu próximo celular.</h3>
+            <p>Escríbenos y cuéntanos qué equipo estás buscando. Te atenderemos para revisar las opciones disponibles.</p>
+            <div class="contact-action"><a class="btn btn-primary wa-link-main" data-message="Hola, llegué desde la página web de TecnoAldy y quiero asesoría para cotizar un celular." href="#">Hablar con un asesor por WhatsApp →</a></div>
+          </div>
+          <div class="contact-info">
+            <div>📍 Dirección<span>Cra. 7 # 7-37 Camellón, Fresno, Tolima</span></div>
+            <div>☎ WhatsApp<span>302 736 4763</span></div>
+            <div>✉ Correo electrónico<span>tecnoaldy2022@gmail.com</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-brand">TECNO<span>ALDY</span></div><p>Tu tienda de tecnología en Fresno, Tolima.</p></div>
+      <div>© <span id="year"></span> TecnoAldy. Todos los derechos reservados.<br><span>Financiación sujeta a evaluación, disponibilidad y condiciones de cada plataforma.</span></div>
+    </div>
+  </footer>
+
+  <a class="wa-float wa-link-main" data-message="Hola, quiero información para cotizar un celular a crédito en TecnoAldy." href="#" aria-label="Escribir a TecnoAldy por WhatsApp">☏</a>
+  <div class="mobile-cta"><a class="btn btn-primary wa-link-main" data-message="Hola, quiero cotizar un celular a crédito en TecnoAldy. ¿Me pueden asesorar?" href="#">COTIZAR MI CELULAR POR WHATSAPP →</a></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
